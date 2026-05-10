@@ -32,7 +32,7 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
           Mobile. I love creating beautiful and intuitive
           interfaces for users. I have recently completed my Master of Science degree
           in Web Engineering from Technische Universität Chemnitz, Germany and I am currently
-          working as an Associate Software Engineer at Bridgestone.
+          working as an Associate Software Engineer at Webfleet.
           Apart from Web Technologies I have explored Machine Learning and Data Science.
           Other than these I love to play video games.
         </p>
