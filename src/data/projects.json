@@ -4,14 +4,14 @@
     "name": "Covid Store",
     "image": "https://live.staticflickr.com/65535/50575257468_46832f4c98_b.jpg",
     "description": "An E-commerce Website using React and Firebase.",
-    "link": "https://covid-store.netlify.app/"
+    "link": "https://github.com/anubhavvs/covid-store"
   },
   {
     "key": 2,
     "name": "Netflix Clone",
     "image": "https://live.staticflickr.com/65535/50575988656_6f1ca55328_b.jpg",
     "description": "Clone of Netflix Frontend using React and Firebase.",
-    "link": "https://netflix.anubhavvs.de/"
+    "link": "https://github.com/anubhavvs/netflix-clone"
   },
 
   {
@@ -19,14 +19,14 @@
     "name": "Tellygram",
     "image": "https://live.staticflickr.com/65535/51394034910_a0bea13b2d_o.png",
     "description": "A Chat App using PARN Stack(PostgreSQL, Apollo and React).",
-    "link": "https://tellygram.anubhavvs.de/"
+    "link": "https://github.com/anubhavvs/tellygram"
   },
   {
     "key": 4,
     "name": "TechHub App",
     "image": "https://live.staticflickr.com/65535/50576128237_df398cc55b_b.jpg",
     "description": "A MERN Stack E-Commerce Website.",
-    "link": "https://techhub.anubhavvs.de"
+    "link": "https://github.com/anubhavvs/TechHub"
   },
   {
     "key": 5,
@@ -40,6 +40,6 @@
     "name": "PV Output Estimator",
     "image": "https://live.staticflickr.com/65535/53062370225_538ca56f0a_o.png",
     "description": "A system to evalute daily PV output for a location.",
-    "link": "https://pvsolar.netlify.app/"
+    "link": "https://github.com/anubhavvs/dbw-server"
   }
 ]
