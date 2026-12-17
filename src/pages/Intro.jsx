@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { animated } from 'react-spring/renderprops';
+import { animated } from '@react-spring/web';
 
 import styles from './Intro.module.css';
-import { ReactComponent as Chevron } from '../assets/chevron_right.svg';
+import Chevron from '../assets/chevron_right.svg?react';
 import Social from './Social';
 
 const Intro = ({ style, mouseEnter, mouseLeave }) => {
@@ -16,7 +16,7 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
       <div className={styles.image}>
         <figure>
           <img
-            src='./picture/me.jpg'
+            src='/picture/me.jpg'
             alt='Anubhav Saha'
           />
         </figure>

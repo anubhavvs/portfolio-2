@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react';
 
-import { ReactComponent as Day } from '../assets/day.svg';
-import { ReactComponent as Night } from '../assets/night.svg';
+import Day from '../assets/day.svg?react';
+import Night from '../assets/night.svg?react';
 
 import styles from './Navbar.module.css';
 import useStickyState from '../hooks/use-sticky';

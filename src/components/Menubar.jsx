@@ -1,7 +1,7 @@
 import React from 'react';
 
 import styles from './Navbar.module.css';
-import { useSpring, animated, config } from 'react-spring';
+import { useSpring, animated, config } from '@react-spring/web';
 
 const Menubar = ({ open, toggleMenubar, mouseEnter, mouseLeave }) => {
   const sidebar = useSpring({

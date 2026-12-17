@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Redirect, Link, useParams } from 'react-router-dom';
-import { animated } from 'react-spring/renderprops';
+import { Navigate, Link, useParams } from 'react-router-dom';
+import { animated } from '@react-spring/web';
 import Markdown from 'react-markdown';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
@@ -9,7 +9,7 @@ import xml from 'highlight.js/lib/languages/xml';
 
 import postlist from '../data/posts.json';
 import styles from './Post.module.css';
-import { ReactComponent as Chevron } from '../assets/chevron_right.svg';
+import Chevron from '../assets/chevron_right.svg?react';
 
 const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
   const codeRef = useRef();
@@ -32,7 +32,7 @@ const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
   }, [fetchedPost.title, slug]);
 
   if (!slug) {
-    return <Redirect to='/404' />;
+    return <Navigate to='/404' replace />;
   }
 
   let postExists = false;
@@ -49,7 +49,7 @@ const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
   });
 
   if (postExists === false) {
-    return <Redirect to='/404' />;
+    return <Navigate to='/404' replace />;
   }
 
   return (
@@ -77,7 +77,7 @@ const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
           {fetchedPost.credit}
         </figcaption>
         <div ref={codeRef} className={styles.post_content}>
-          <Markdown source={fetchedPost.content} escapeHtml={false} />
+          <Markdown>{fetchedPost.content}</Markdown>
         </div>
         {currentIndex !== postlist.length - 1 && (
           <div className={styles.next_post}>

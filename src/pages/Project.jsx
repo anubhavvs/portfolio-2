@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { animated } from 'react-spring/renderprops';
+import { animated } from '@react-spring/web';
 
 import styles from './Project.module.css';
 import projects from '../data/projects.json';
-import { ReactComponent as Chevron } from '../assets/chevron_right.svg';
+import Chevron from '../assets/chevron_right.svg?react';
 import { useEffect } from 'react';
 
 const Project = ({ style, mouseEnter, mouseLeave }) => {
