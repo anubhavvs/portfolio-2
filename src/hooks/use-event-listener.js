@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export default function useEventListener(eventName, handler, element = global) {
+export default function useEventListener(eventName, handler, element = window) {
   useEffect(
     () => {
       const isSupported = element && element.addEventListener;
