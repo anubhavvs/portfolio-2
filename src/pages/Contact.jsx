@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { animated } from 'react-spring/renderprops';
+import { animated } from '@react-spring/web';
 
 import styles from './Contact.module.css';
 import Social from './Social';
@@ -27,7 +27,7 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
         <div className={styles.image}>
           <figure>
             <img
-              src='./picture/me.jpg'
+              src='/picture/me.jpg'
               alt='anubhav saha'
             />
           </figure>

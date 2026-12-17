@@ -1,0 +1,37 @@
+import { test, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import App from './App';
+
+const renderAt = path => {
+  window.history.pushState({}, '', path);
+  return render(<App />);
+};
+
+test('renders the site navigation on the home route', () => {
+  renderAt('/');
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'Anubhav Saha' })
+  ).toBeInTheDocument();
+});
+
+test('renders the blog route', () => {
+  renderAt('/blog');
+  expect(screen.getByText(/My first Portfolio/i)).toBeInTheDocument();
+});
+
+test('renders the post route for an existing slug', () => {
+  renderAt('/post/first-blog');
+  expect(screen.getByText(/I updated my portfolio/i)).toBeInTheDocument();
+});
+
+test('renders the contact route', () => {
+  renderAt('/contact');
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Have a question?' })
+  ).toBeInTheDocument();
+});
+
+test('renders Not Found for an unknown route', () => {
+  renderAt('/does-not-exist');
+  expect(screen.getByText('Not Found')).toBeInTheDocument();
+});

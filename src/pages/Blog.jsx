@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
-import { animated } from 'react-spring/renderprops';
+import { animated } from '@react-spring/web';
 import postlist from '../data/posts.json';
 import styles from './Blog.module.css';
 import { useEffect } from 'react';
@@ -45,7 +45,7 @@ const PostList = ({ style, mouseEnter, mouseLeave }) => {
                   <p>{post.date}</p>
                 </div>
                 <div className={styles.post_excerpt}>
-                  <Markdown source={excerptList[i]} escapeHtml={false} />
+                  <Markdown>{excerptList[i]}</Markdown>
                 </div>
                 <div className={styles.post_tags}>
                   {post.tags.map((tag, i) => {
