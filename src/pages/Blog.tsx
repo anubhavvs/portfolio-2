@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
 import { animated } from '@react-spring/web';
 import readingTime from 'reading-time';
-import postlist from '../data/posts.json';
+import postsData from '../data/posts.json';
 import styles from './Blog.module.css';
+import type { PageProps, Post } from '../types';
 
-const PostList = ({ style, mouseEnter, mouseLeave }) => {
+const postlist: Post[] = postsData;
+
+const PostList = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   const excerptList = postlist.map(post => {
     return post.content.split(' ').slice(0, 20).join(' ') + '...';
   });
@@ -26,11 +29,11 @@ const PostList = ({ style, mouseEnter, mouseLeave }) => {
         </div>
         {postlist.length &&
           postlist.map((post, i) => {
-            let time = Math.floor(readingTime(post.content).minutes);
+            const time = Math.floor(readingTime(post.content).minutes);
             return (
               <div key={i} className={styles.post}>
                 <Link
-                  tabIndex='-1'
+                  tabIndex={-1}
                   className={styles.card_link}
                   to={`/post/${post.slug}`}
                 />
@@ -42,7 +45,7 @@ const PostList = ({ style, mouseEnter, mouseLeave }) => {
                   <Markdown>{excerptList[i]}</Markdown>
                 </div>
                 <div className={styles.post_tags}>
-                  {post.tags.map((tag, i) => {
+                  {(post.tags ?? []).map((tag, i) => {
                     return (
                       <p key={i} className={styles.post_tag}>
                         {tag}

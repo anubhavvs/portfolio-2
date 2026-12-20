@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, Link, useParams } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 import Markdown from 'react-markdown';
@@ -7,13 +7,15 @@ import javascript from 'highlight.js/lib/languages/javascript';
 import css from 'highlight.js/lib/languages/css';
 import xml from 'highlight.js/lib/languages/xml';
 
-import postlist from '../data/posts.json';
+import postsData from '../data/posts.json';
 import styles from './Post.module.css';
 import Chevron from '../assets/chevron_right.svg?react';
+import type { PageProps, Post as PostData } from '../types';
 
-const Post = ({ style, mouseEnter, mouseLeave }) => {
-  const codeRef = useRef();
-  const { id: slug } = useParams();
+const postlist: PostData[] = postsData;
+
+const Post = ({ style, mouseEnter, mouseLeave }: PageProps) => {
+  const { id: slug } = useParams<string>();
 
   hljs.registerLanguage('javascript', javascript);
   hljs.registerLanguage('css', css);
@@ -26,7 +28,7 @@ const Post = ({ style, mouseEnter, mouseLeave }) => {
     date: post?.date ? post.date : 'No date given',
     content: post?.content ? post.content : 'No content given',
     thumbnail: post?.thumbnail ? post.thumbnail : '',
-    credits: post?.credit ? post.credit : '',
+    credit: post?.credit ? post.credit : '',
   };
 
   useEffect(() => {
@@ -66,7 +68,7 @@ const Post = ({ style, mouseEnter, mouseLeave }) => {
         <figcaption className={styles.featured_image_credit}>
           {fetchedPost.credit}
         </figcaption>
-        <div ref={codeRef} className={styles.post_content}>
+        <div className={styles.post_content}>
           <Markdown>{fetchedPost.content}</Markdown>
         </div>
         {currentIndex !== postlist.length - 1 && (

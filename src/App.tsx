@@ -28,7 +28,7 @@ const App = () => {
   });
 
   const handler = useCallback(
-    ({ clientX, clientY }) => {
+    ({ clientX, clientY }: MouseEvent) => {
       setCoords({ x: clientX, y: clientY });
     },
     [setCoords]

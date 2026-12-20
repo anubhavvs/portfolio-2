@@ -8,7 +8,7 @@ export default defineConfig({
   server: { watch: { usePolling: true } },
   test: {
     environment: 'jsdom',
-    setupFiles: './src/setupTests.js',
+    setupFiles: './src/setupTests.ts',
     globals: true,
   },
 });

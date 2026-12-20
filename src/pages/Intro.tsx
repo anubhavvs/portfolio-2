@@ -5,8 +5,9 @@ import { animated } from '@react-spring/web';
 import styles from './Intro.module.css';
 import Chevron from '../assets/chevron_right.svg?react';
 import Social from './Social';
+import type { PageProps } from '../types';
 
-const Intro = ({ style, mouseEnter, mouseLeave }) => {
+const Intro = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
     document.title = 'Anubhav Saha';
   }, []);

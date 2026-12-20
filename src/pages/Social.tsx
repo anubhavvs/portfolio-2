@@ -2,8 +2,9 @@ import React from 'react';
 import { Linkedin, GitHub } from 'react-feather';
 
 import styles from './Social.module.css';
+import type { HoverHandlers } from '../types';
 
-const Social = ({ mouseEnter, mouseLeave }) => {
+const Social = ({ mouseEnter, mouseLeave }: HoverHandlers) => {
   return (
     <div className={styles.social_links}>
       <a

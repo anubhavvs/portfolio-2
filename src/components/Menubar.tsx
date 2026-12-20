@@ -2,8 +2,19 @@ import React from 'react';
 
 import styles from './Navbar.module.css';
 import { useSpring, animated, config } from '@react-spring/web';
+import type { HoverHandlers } from '../types';
 
-const Menubar = ({ open, toggleMenubar, mouseEnter, mouseLeave }) => {
+type MenubarProps = HoverHandlers & {
+  open: boolean;
+  toggleMenubar: () => void;
+};
+
+const Menubar = ({
+  open,
+  toggleMenubar,
+  mouseEnter,
+  mouseLeave,
+}: MenubarProps) => {
   const sidebar = useSpring({
     transform: open ? `translateX(0)` : `translateX(120%)`,
     maxWidth: open ? '500px' : '0px',

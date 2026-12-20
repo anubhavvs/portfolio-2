@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
 
-export default function useEventListener(eventName, handler, element = window) {
+export default function useEventListener<K extends keyof WindowEventMap>(
+  eventName: K,
+  handler: (event: WindowEventMap[K]) => void,
+  element: Window | null = window
+) {
   useEffect(
     () => {
-      const isSupported = element && element.addEventListener;
-      if (!isSupported) return;
+      if (!element || !element.addEventListener) return;
 
       element.addEventListener(eventName, handler);
 

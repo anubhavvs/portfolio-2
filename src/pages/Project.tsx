@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 
 import styles from './Project.module.css';
-import projects from '../data/projects.json';
+import projectsData from '../data/projects.json';
 import Chevron from '../assets/chevron_right.svg?react';
 import { useEffect } from 'react';
+import type { PageProps, Project as ProjectData } from '../types';
 
-const Project = ({ style, mouseEnter, mouseLeave }) => {
+const projects: ProjectData[] = projectsData;
+
+const Project = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
     document.title = 'Projects';
   }, []);
