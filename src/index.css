@@ -15,6 +15,17 @@
   --shadow: #dfe6e9;
 }
 
+:root[data-theme='night'] {
+  --first: #bdbdbd;
+  --second: #f2994a;
+  --main: #1a181b;
+  --text: #ffffff;
+  --content: #d8d8d8;
+  --project_link: #f2994a;
+  --nav: #ffffff;
+  --shadow: #000509;
+}
+
 ::selection {
   background-color: #f2994a;
   color: var(--main);
