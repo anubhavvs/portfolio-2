@@ -4,8 +4,9 @@ import { animated } from '@react-spring/web';
 
 import styles from './NotFound.module.css';
 import Chevron from '../assets/chevron_right.svg?react';
+import type { PageProps } from '../types';
 
-const NotFound = ({ style, mouseEnter, mouseLeave }) => {
+const NotFound = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
     document.title = 'Page Not Found';
   }, []);

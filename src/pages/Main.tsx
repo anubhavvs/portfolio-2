@@ -5,6 +5,7 @@ import {
   Routes,
   Route,
   useLocation,
+  type Location,
 } from 'react-router-dom';
 
 import Intro from './Intro';
@@ -13,11 +14,25 @@ import Contact from './Contact';
 import Post from './Post';
 import Blog from './Blog';
 import NotFound from './NotFound';
+import type { HoverHandlers } from '../types';
 
-const AnimatedRoutes = ({ mouseEnter, mouseLeave }) => {
+type TransitionStyle = {
+  transform: string;
+  opacity: number;
+  position: 'absolute' | 'relative';
+};
+
+const AnimatedRoutes = ({ mouseEnter, mouseLeave }: HoverHandlers) => {
   const location = useLocation();
 
-  const transitions = useTransition(location, {
+  const transitions = useTransition<
+    Location,
+    {
+      from: TransitionStyle;
+      enter: TransitionStyle;
+      leave: TransitionStyle;
+    }
+  >(location, {
     keys: loc => loc.pathname.split('/')[1] || '/',
     from: {
       transform: 'translateY(200px)',
@@ -95,7 +110,7 @@ const AnimatedRoutes = ({ mouseEnter, mouseLeave }) => {
   ));
 };
 
-const Main = ({ mouseEnter, mouseLeave }) => {
+const Main = ({ mouseEnter, mouseLeave }: HoverHandlers) => {
   return (
     <main>
       <Router>

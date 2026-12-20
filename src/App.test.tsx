@@ -2,7 +2,7 @@ import { test, expect } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-const renderAt = path => {
+const renderAt = (path: string) => {
   window.history.pushState({}, '', path);
   return render(<App />);
 };
@@ -41,7 +41,9 @@ test('keeps the stored night theme and switches it on toggle', () => {
   const { container } = renderAt('/');
   expect(document.documentElement.dataset.theme).toBe('night');
 
-  fireEvent.click(container.querySelector('nav svg'));
+  const toggle = container.querySelector('nav svg');
+  if (!toggle) throw new Error('Theme toggle not found');
+  fireEvent.click(toggle);
   expect(document.documentElement.dataset.theme).toBe('day');
 
   localStorage.clear();

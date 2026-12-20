@@ -5,8 +5,9 @@ import { animated } from '@react-spring/web';
 import styles from './Contact.module.css';
 import Social from './Social';
 import { useEffect } from 'react';
+import type { PageProps } from '../types';
 
-const Intro = ({ style, mouseEnter, mouseLeave }) => {
+const Contact = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
     document.title = 'Contact Me';
   }, []);
@@ -58,4 +59,4 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
   );
 };
 
-export default Intro;
+export default Contact;

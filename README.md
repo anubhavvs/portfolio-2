@@ -11,6 +11,7 @@ Personal portfolio and blog site built with Vite and React.
 - [React Router](https://reactrouter.com/)
 - [React Markdown](https://www.npmjs.com/package/react-markdown)
 - [React Spring](https://www.react-spring.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
 - [Reading time](https://www.npmjs.com/package/reading-time)
 - [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/)
 
@@ -40,8 +41,9 @@ The dev server runs at the URL printed by Vite (usually `http://localhost:5173`)
 | ---------------------- | --------------------------------------------------------- |
 | `npm start`            | Start the Vite dev server (does not regenerate blog data) |
 | `npm run server`       | Regenerate `src/data/posts.json` from `posts/*.md`        |
-| `npm run build`        | Regenerate blog data, then build to `build/`              |
+| `npm run build`        | Regenerate blog data, typecheck, then build to `build/`   |
 | `npm run preview`      | Preview the production build locally                      |
+| `npm run typecheck`    | Type-check with `tsc --noEmit`                            |
 | `npm test`             | Run the Vitest suite once                                 |
 | `npm run test:watch`   | Run Vitest in watch mode                                  |
 | `npm run lint`         | Lint with ESLint                                          |
