@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect } from 'react';
 
 import Day from '../assets/day.svg?react';
 import Night from '../assets/night.svg?react';
@@ -9,49 +9,12 @@ import useStickyState from '../hooks/use-sticky';
 const Navbar = ({ toggleMenubar, mouseEnter, mouseLeave }) => {
   const [mode, setMode] = useStickyState(null, 'night');
 
-  const switchBG = useCallback(() => {
-    document.documentElement.style.setProperty(
-      '--first',
-      mode === 'day' ? '#f2994a' : '#bdbdbd'
-    );
-    document.documentElement.style.setProperty(
-      '--second',
-      mode === 'day' ? '#bdbdbd' : '#f2994a'
-    );
-    document.documentElement.style.setProperty(
-      '--main',
-      mode === 'day' ? '#ffffff' : '#1a181b'
-    );
-    document.documentElement.style.setProperty(
-      '--text',
-      mode === 'day' ? '#1a181b' : '#ffffff'
-    );
-    document.documentElement.style.setProperty(
-      '--content',
-      mode === 'day' ? '#3e3d3d' : '#d8d8d8'
-    );
-    document.documentElement.style.setProperty(
-      '--project_link',
-      mode === 'day' ? '#1a181b' : '#f2994a'
-    );
-    document.documentElement.style.setProperty(
-      '--nav',
-      mode === 'day' ? '#f2994a' : '#ffffff'
-    );
-    document.documentElement.style.setProperty(
-      '--shadow',
-      mode === 'day' ? '#dfe6e9' : '#000509'
-    );
-  }, [mode]);
-
   const nightMode = () => {
     setMode('night');
-    switchBG();
   };
 
   const dayMode = () => {
     setMode('day');
-    switchBG();
   };
 
   useEffect(() => {
@@ -60,13 +23,12 @@ const Navbar = ({ toggleMenubar, mouseEnter, mouseLeave }) => {
       mode === null
     ) {
       setMode('night');
-      switchBG();
     }
-  }, [mode, setMode, switchBG]);
+  }, [mode, setMode]);
 
   useEffect(() => {
-    switchBG();
-  }, [switchBG]);
+    document.documentElement.dataset.theme = mode === 'day' ? 'day' : 'night';
+  }, [mode]);
 
   return (
     <nav className={styles.nav}>

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
 const renderAt = path => {
@@ -34,4 +34,16 @@ test('renders the contact route', () => {
 test('renders Not Found for an unknown route', () => {
   renderAt('/does-not-exist');
   expect(screen.getByText('Not Found')).toBeInTheDocument();
+});
+
+test('keeps the stored night theme and switches it on toggle', () => {
+  localStorage.setItem('night', JSON.stringify('night'));
+  const { container } = renderAt('/');
+  expect(document.documentElement.dataset.theme).toBe('night');
+
+  fireEvent.click(container.querySelector('nav svg'));
+  expect(document.documentElement.dataset.theme).toBe('day');
+
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
 });
