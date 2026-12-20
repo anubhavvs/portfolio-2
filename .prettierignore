@@ -1,0 +1,6 @@
+node_modules
+build
+coverage
+graphify-out
+package-lock.json
+src/data/posts.json

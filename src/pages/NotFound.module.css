@@ -1,0 +1,98 @@
+.not_found {
+  width: 100%;
+  max-width: 800px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.breadcrumb {
+  margin-bottom: 3.5rem;
+}
+
+.inactive {
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: #7a7a7a;
+}
+
+.active {
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.code {
+  font-size: 10rem;
+  line-height: 1;
+  font-weight: bold;
+  color: var(--first);
+  letter-spacing: -0.04em;
+}
+
+.heading {
+  font-size: 3.5rem;
+  margin-top: 1rem;
+  color: var(--text);
+}
+
+.description {
+  font-family: 'Inter';
+  font-size: 1.875rem;
+  line-height: 1.5;
+  color: var(--content);
+  margin: 1.5rem 0 3rem;
+  max-width: 550px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.link {
+  font-family: 'Inter';
+  font-size: 1.75rem;
+  color: var(--project_link);
+  font-weight: bold;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+}
+
+.link svg {
+  width: 46px;
+  height: 50px;
+  padding: 6px 0;
+  margin-left: 1.5rem;
+  margin-top: 0;
+}
+
+.link path {
+  fill: var(--project_link);
+}
+
+@media screen and (min-width: 801px) {
+  .code {
+    font-size: 14rem;
+  }
+
+  .heading {
+    font-size: 4.5rem;
+  }
+}

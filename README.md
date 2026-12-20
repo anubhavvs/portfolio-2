@@ -2,10 +2,81 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/066e6d92-cd83-4b91-a43f-9ee0c890d3b7/deploy-status)](https://app.netlify.com/sites/anubhavvs/deploys)
 
+Personal portfolio and blog site built with Vite and React.
+
 ## Built With
 
-- [React](https://reactjs.org/)
+- [Vite](https://vite.dev/)
+- [React](https://react.dev/)
 - [React Router](https://reactrouter.com/)
 - [React Markdown](https://www.npmjs.com/package/react-markdown)
-- [React Spring](https://www.react-spring.io/)
+- [React Spring](https://www.react-spring.dev/)
 - [Reading time](https://www.npmjs.com/package/reading-time)
+- [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/)
+
+## Requirements
+
+- Node.js 22 (pinned in `.nvmrc`, matches `netlify.toml`) — minimum supported by `engines` is `>=20.19.0`
+- npm
+
+If you use nvm:
+
+```bash
+nvm use
+```
+
+## Getting Started
+
+```bash
+npm install
+npm start
+```
+
+The dev server runs at the URL printed by Vite (usually `http://localhost:5173`).
+
+## Scripts
+
+| Command                | Description                                               |
+| ---------------------- | --------------------------------------------------------- |
+| `npm start`            | Start the Vite dev server (does not regenerate blog data) |
+| `npm run server`       | Regenerate `src/data/posts.json` from `posts/*.md`        |
+| `npm run build`        | Regenerate blog data, then build to `build/`              |
+| `npm run preview`      | Preview the production build locally                      |
+| `npm test`             | Run the Vitest suite once                                 |
+| `npm run test:watch`   | Run Vitest in watch mode                                  |
+| `npm run lint`         | Lint with ESLint                                          |
+| `npm run lint:fix`     | Lint and auto-fix issues                                  |
+| `npm run format`       | Format files with Prettier                                |
+| `npm run format:check` | Check formatting with Prettier                            |
+
+## Project Structure
+
+```text
+posts/            Blog posts as Markdown with frontmatter
+public/           Static assets, Netlify CMS admin, redirects, blog generator
+src/
+  components/     Shared UI components
+  pages/          Route pages and page-level styles
+  common/         Shared layout and styles
+  hooks/          Custom hooks
+  data/           Generated posts.json and hand-maintained projects.json
+  assets/         SVG assets
+```
+
+## Blog
+
+Posts live in `posts/*.md` with `---` frontmatter. After adding or editing a post, regenerate the committed data file:
+
+```bash
+npm run server
+```
+
+Then commit both the markdown file and the updated `src/data/posts.json`.
+
+## Deployment
+
+Deployed on Netlify from the `master` branch. `netlify.toml` runs `npm run build` and publishes the `build/` directory with Node 22.
+
+## License
+
+[MIT](./LICENSE)

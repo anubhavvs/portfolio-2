@@ -19,10 +19,12 @@ const App = () => {
 
   const props = useSpring({
     transform: hovered
-      ? `translateY(${coords.y - 15}px) translateX(${coords.x -
-          15}px) scale(2.5)`
-      : `translateY(${coords.y - 15}px) translateX(${coords.x -
-          15}px) scale(1)`,
+      ? `translateY(${coords.y - 15}px) translateX(${
+          coords.x - 15
+        }px) scale(2.5)`
+      : `translateY(${coords.y - 15}px) translateX(${
+          coords.x - 15
+        }px) scale(1)`,
   });
 
   const handler = useCallback(

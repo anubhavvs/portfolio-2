@@ -26,10 +26,7 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
       <section className={styles.main}>
         <div className={styles.image}>
           <figure>
-            <img
-              src='/picture/me.jpg'
-              alt='anubhav saha'
-            />
+            <img src='/picture/me.jpg' alt='anubhav saha' />
           </figure>
         </div>
         <div className={styles.contact_content}>
@@ -37,9 +34,9 @@ const Intro = ({ style, mouseEnter, mouseLeave }) => {
             <h2 className={styles.heading}>Have a question?</h2>
           </header>
           <p className={styles.contact_bait}>
-            I'm currently available for internships or part-time work, but will treat
-            messages based on how interesting they sound. Send me a mail and
-            I'll respond in 24 hours!
+            I'm currently available for internships or part-time work, but will
+            treat messages based on how interesting they sound. Send me a mail
+            and I'll respond in 24 hours!
           </p>
 
           <div className={styles.contact_options}>

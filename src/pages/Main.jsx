@@ -12,6 +12,7 @@ import Project from './Project';
 import Contact from './Contact';
 import Post from './Post';
 import Blog from './Blog';
+import NotFound from './NotFound';
 
 const AnimatedRoutes = ({ mouseEnter, mouseLeave }) => {
   const location = useLocation();
@@ -71,24 +72,25 @@ const AnimatedRoutes = ({ mouseEnter, mouseLeave }) => {
       <Route
         path='/blog'
         element={
-          <Blog
-            style={style}
-            mouseEnter={mouseEnter}
-            mouseLeave={mouseLeave}
-          />
+          <Blog style={style} mouseEnter={mouseEnter} mouseLeave={mouseLeave} />
         }
       />
       <Route
         path='/post/:id'
         element={
-          <Post
+          <Post style={style} mouseEnter={mouseEnter} mouseLeave={mouseLeave} />
+        }
+      />
+      <Route
+        path='*'
+        element={
+          <NotFound
             style={style}
             mouseEnter={mouseEnter}
             mouseLeave={mouseLeave}
           />
         }
       />
-      <Route path='*' element={<div style={style}>Not Found</div>} />
     </Routes>
   ));
 };
@@ -97,10 +99,7 @@ const Main = ({ mouseEnter, mouseLeave }) => {
   return (
     <main>
       <Router>
-        <AnimatedRoutes
-          mouseEnter={mouseEnter}
-          mouseLeave={mouseLeave}
-        />
+        <AnimatedRoutes mouseEnter={mouseEnter} mouseLeave={mouseLeave} />
       </Router>
     </main>
   );

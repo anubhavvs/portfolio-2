@@ -1,20 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
 import { animated } from '@react-spring/web';
+import readingTime from 'reading-time';
 import postlist from '../data/posts.json';
 import styles from './Blog.module.css';
-import { useEffect } from 'react';
-const readingTime = require('reading-time');
 
 const PostList = ({ style, mouseEnter, mouseLeave }) => {
   const excerptList = postlist.map(post => {
-    return (
-      post.content
-        .split(' ')
-        .slice(0, 20)
-        .join(' ') + '...'
-    );
+    return post.content.split(' ').slice(0, 20).join(' ') + '...';
   });
 
   useEffect(() => {

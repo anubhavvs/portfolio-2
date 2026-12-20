@@ -11,7 +11,7 @@ import postlist from '../data/posts.json';
 import styles from './Post.module.css';
 import Chevron from '../assets/chevron_right.svg?react';
 
-const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
+const Post = ({ style, mouseEnter, mouseLeave }) => {
   const codeRef = useRef();
   const { id: slug } = useParams();
 
@@ -19,8 +19,15 @@ const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
   hljs.registerLanguage('css', css);
   hljs.registerLanguage('xml', xml);
 
-  let currentIndex;
-  const fetchedPost = {};
+  const currentIndex = postlist.findIndex(post => post.slug === slug);
+  const post = currentIndex === -1 ? null : postlist[currentIndex];
+  const fetchedPost = {
+    title: post?.title ? post.title : 'No title given',
+    date: post?.date ? post.date : 'No date given',
+    content: post?.content ? post.content : 'No content given',
+    thumbnail: post?.thumbnail ? post.thumbnail : '',
+    credits: post?.credit ? post.credit : '',
+  };
 
   useEffect(() => {
     window.scrollTo({
@@ -31,24 +38,7 @@ const Post = ({ style, mouseEnter, mouseLeave, ...props }) => {
     document.title = fetchedPost.title;
   }, [fetchedPost.title, slug]);
 
-  if (!slug) {
-    return <Navigate to='/404' replace />;
-  }
-
-  let postExists = false;
-  postlist.forEach((post, i) => {
-    if (slug === post.slug) {
-      currentIndex = i;
-      fetchedPost.title = post.title ? post.title : 'No title given';
-      fetchedPost.date = post.date ? post.date : 'No date given';
-      fetchedPost.content = post.content ? post.content : 'No content given';
-      fetchedPost.thumbnail = post.thumbnail ? post.thumbnail : '';
-      fetchedPost.credits = post.credit ? post.credit : '';
-      postExists = true;
-    }
-  });
-
-  if (postExists === false) {
+  if (!slug || !post) {
     return <Navigate to='/404' replace />;
   }
 
