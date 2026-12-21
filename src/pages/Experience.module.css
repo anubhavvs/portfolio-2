@@ -1,0 +1,233 @@
+.experience {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 4rem;
+}
+
+.header {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 5rem;
+}
+
+.breadcrumb {
+  margin-bottom: 3.5rem;
+}
+
+.inactive {
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: #7a7a7a;
+}
+
+.active {
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.title {
+  font-size: 4rem;
+  line-height: 1.1;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.lead {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.875rem;
+  line-height: 1.5;
+  color: var(--content);
+  margin-top: 1.5rem;
+  max-width: 60ch;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.75rem;
+  width: 2px;
+  background: rgba(128, 128, 128, 0.3);
+}
+
+.entry {
+  position: relative;
+  padding-bottom: 7rem;
+  scroll-margin-top: 8rem;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.marker {
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-3rem + 0.75rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid #9a9a9a;
+  background: var(--main);
+  transform: translateX(-50%);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.active .marker {
+  background: #f2994a;
+  border-color: #f2994a;
+  box-shadow: 0 0 0 6px rgba(242, 153, 74, 0.16);
+}
+
+.entry_header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.period {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--content);
+}
+
+.active .period {
+  color: var(--text);
+}
+
+.number {
+  font-size: 1.4rem;
+  color: var(--second);
+  font-variant-numeric: tabular-nums;
+}
+
+.active .number {
+  color: #f2994a;
+}
+
+.role {
+  font-size: 2.5rem;
+  line-height: 1.25;
+  font-weight: bold;
+}
+
+.company {
+  font-size: 1.875rem;
+  line-height: 1.5;
+  color: var(--content);
+  margin-top: 0.5rem;
+}
+
+.company a {
+  color: #f2994a;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.location {
+  color: var(--content);
+}
+
+.description {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.55;
+  color: var(--content);
+  margin-top: 1.5rem;
+  max-width: 65ch;
+}
+
+.description p + p {
+  margin-top: 1rem;
+}
+
+.description ul,
+.description ol {
+  margin-top: 1rem;
+  padding-left: 1.8rem;
+}
+
+.description ul {
+  list-style: disc;
+}
+
+.description li {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0.4rem 0;
+}
+
+.description a {
+  color: #f2994a;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+}
+
+.tags li {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--content);
+}
+
+@media screen and (min-width: 801px) {
+  .title {
+    font-size: 5.5rem;
+  }
+
+  .timeline {
+    padding-left: 4rem;
+  }
+
+  .timeline::before {
+    left: 1.5rem;
+  }
+
+  .marker {
+    left: calc(-4rem + 1.5rem);
+  }
+
+  .role {
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    transition: none;
+  }
+}
