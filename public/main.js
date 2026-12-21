@@ -1,5 +1,6 @@
 const path = require('path');
 const fs = require('fs');
+const { generateExperience } = require('./experience');
 
 const dirPath = path.join(__dirname, '../posts');
 let postlist = [];
@@ -112,3 +113,4 @@ const getPosts = () => {
 };
 
 getPosts();
+generateExperience();

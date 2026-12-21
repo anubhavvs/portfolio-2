@@ -55,6 +55,7 @@ The dev server runs at the URL printed by Vite (usually `http://localhost:5173`)
 
 ```text
 posts/            Blog posts as Markdown with frontmatter
+experience/       Work experience as Markdown with frontmatter blocks
 public/           Static assets, Netlify CMS admin, redirects, blog generator
 src/
   components/     Shared UI components
@@ -74,6 +75,31 @@ npm run server
 ```
 
 Then commit both the markdown file and the updated `src/data/posts.json`.
+
+## Experience
+
+Work experience lives in `experience/experience.md`. Add entries newest first using a `---` frontmatter block followed by a Markdown description:
+
+```md
+---
+role: Job title
+company: Organization
+period: 2024 — Present
+location: Optional location
+url: https://optional-company-link.example
+tags: React, TypeScript
+---
+
+Optional Markdown description.
+```
+
+`role`, `company`, and `period` are required. After editing, regenerate the committed data file:
+
+```bash
+npm run server
+```
+
+Commit both `experience/experience.md` and the updated `src/data/experience.json`. Do not use `---` horizontal rules inside descriptions because it separates entries.
 
 ## Deployment
 
