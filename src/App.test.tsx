@@ -19,6 +19,21 @@ test('renders the blog route', () => {
   expect(screen.getByText(/My first Portfolio/i)).toBeInTheDocument();
 });
 
+test('renders the experience route', () => {
+  renderAt('/experience');
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Experience' })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', {
+      level: 3,
+      name: 'Associate Software Engineer',
+    })
+  ).toBeInTheDocument();
+  expect(screen.getByText('Webfleet')).toBeInTheDocument();
+  expect(screen.getByText('react')).toBeInTheDocument();
+});
+
 test('renders the post route for an existing slug', () => {
   renderAt('/post/first-blog');
   expect(screen.getByText(/I updated my portfolio/i)).toBeInTheDocument();
