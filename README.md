@@ -116,7 +116,7 @@ One-time setup for the deploy step:
 
 1. In Netlify: **User settings → Applications → Personal access token** to create a token, and note the site ID under **Site settings → General → Site ID**.
 2. In GitHub: **Settings → Secrets and variables → Actions** → add `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.
-3. In Netlify: **Site settings → Build & deploy → Continuous deployment → Stop auto publishing**, so Netlify doesn't also deploy on every push (which would bypass CI).
+3. In Netlify: **Project configuration → Developer settings → Continuous deployment → Build settings → Configure**, toggle **Build status** to **Stopped builds**, so Netlify doesn't also build/deploy on every push (which would bypass CI) — CLI deploys still work with builds stopped. Do **not** use "Lock to stop auto publishing" on the Deploys page: that locks the production context and rejects `netlify deploy --prod` with `Deployments are "locked" for production context`.
 
 Until the secrets are set, the deploy job warns and skips, and Netlify's own git deploy keeps working. Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm and Actions updates; enable branch protection on `master` requiring the CI check before merging.
 
