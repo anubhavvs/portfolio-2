@@ -150,41 +150,6 @@
   color: var(--content);
 }
 
-.description {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.75rem;
-  line-height: 1.55;
-  color: var(--content);
-  margin-top: 1.5rem;
-  max-width: 65ch;
-}
-
-.description p + p {
-  margin-top: 1rem;
-}
-
-.description ul,
-.description ol {
-  margin-top: 1rem;
-  padding-left: 1.8rem;
-}
-
-.description ul {
-  list-style: disc;
-}
-
-.description li {
-  font-size: inherit;
-  line-height: inherit;
-  margin: 0.4rem 0;
-}
-
-.description a {
-  color: #f2994a;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;

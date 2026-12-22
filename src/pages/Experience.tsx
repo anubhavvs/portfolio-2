@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
-import Markdown from 'react-markdown';
 
 import experienceData from '../data/experience.json';
 import styles from './Experience.module.css';
@@ -54,7 +53,7 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
       <div className={styles.timeline}>
         {entries.map((entry, index) => (
           <article
-            key={`${entry.company}-${entry.role}-${entry.period}`}
+            key={`${entry.company}-${entry.role}-${entry.start ?? ''}-${entry.end}`}
             ref={element => {
               entryRefs.current[index] = element;
             }}
@@ -66,7 +65,9 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
           >
             <span className={styles.marker} aria-hidden='true' />
             <div className={styles.entry_header}>
-              <span className={styles.period}>{entry.period}</span>
+              <span className={styles.period}>
+                {[entry.start, entry.end].filter(Boolean).join(' — ')}
+              </span>
               <span className={styles.number}>
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -92,11 +93,6 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
                 <span className={styles.location}> · {entry.location}</span>
               )}
             </p>
-            {entry.description && (
-              <div className={styles.description}>
-                <Markdown>{entry.description}</Markdown>
-              </div>
-            )}
             {entry.tags?.length ? (
               <ul className={styles.tags} aria-label='Technologies'>
                 {entry.tags.map(tag => (

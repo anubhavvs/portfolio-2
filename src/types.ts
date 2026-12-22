@@ -28,10 +28,10 @@ export type Project = {
 export type Experience = {
   role: string;
   company: string;
-  period: string;
+  start?: string;
+  end: string;
   location?: string;
   url?: string;
-  description?: string;
   tags?: string[];
 };
 

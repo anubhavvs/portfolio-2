@@ -8,42 +8,35 @@ test('parses multiple experience entries in file order', () => {
 ---
 role: Senior Engineer
 company: Acme
-period: 2024 — Present
+start: 2024
+end: Present
 location: Berlin
 url: https://example.com
 tags: React, TypeScript, Node.js
 ---
-
-Led the frontend platform.
-
-- Built shared components.
-- Improved accessibility.
-
 ---
 role: Engineer
 company: Example Co
-period: 2021 — 2024
+start: 2021
+end: 2024
 ---
-
-Delivered customer-facing features.
 `);
 
   expect(entries).toEqual([
     {
       role: 'Senior Engineer',
       company: 'Acme',
-      period: '2024 — Present',
+      start: '2024',
+      end: 'Present',
       location: 'Berlin',
       url: 'https://example.com',
       tags: ['React', 'TypeScript', 'Node.js'],
-      description:
-        'Led the frontend platform.\n\n- Built shared components.\n- Improved accessibility.',
     },
     {
       role: 'Engineer',
       company: 'Example Co',
-      period: '2021 — 2024',
-      description: 'Delivered customer-facing features.',
+      start: '2021',
+      end: '2024',
     },
   ]);
 });
@@ -53,10 +46,24 @@ test('rejects entries missing required fields', () => {
     parseExperience(`
 ---
 role: Engineer
-period: 2024
+end: Present
 ---
 `)
   ).toThrow('missing required field(s): company');
+});
+
+test('rejects description text outside the metadata block', () => {
+  expect(() =>
+    parseExperience(`
+---
+role: Engineer
+company: Acme
+start: 2024
+end: Present
+---
+Some description text.
+`)
+  ).toThrow('must not contain description text');
 });
 
 test('rejects an unclosed metadata block', () => {

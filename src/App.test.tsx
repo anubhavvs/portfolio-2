@@ -31,7 +31,8 @@ test('renders the experience route', () => {
     })
   ).toBeInTheDocument();
   expect(screen.getByText('Webfleet')).toBeInTheDocument();
-  expect(screen.getByText('react')).toBeInTheDocument();
+  expect(screen.getAllByText('react').length).toBeGreaterThan(0);
+  expect(screen.getByText('August 2023 — June 2024')).toBeInTheDocument();
 });
 
 test('renders the post route for an existing slug', () => {

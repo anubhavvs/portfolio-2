@@ -43,7 +43,7 @@ const parseExperience = source => {
     if (!hasEntry) return;
 
     const metadata = parseMetadata(metadataLines);
-    const missing = ['role', 'company', 'period'].filter(
+    const missing = ['role', 'company', 'end'].filter(
       field => !metadata[field]
     );
     if (missing.length) {
@@ -51,18 +51,22 @@ const parseExperience = source => {
         `Experience entry is missing required field(s): ${missing.join(', ')}`
       );
     }
+    if (bodyLines.some(line => line.trim())) {
+      throw new Error(
+        'Experience entries must not contain description text outside the metadata block'
+      );
+    }
 
     const entry = {
       role: metadata.role,
       company: metadata.company,
-      period: metadata.period,
     };
+    if (metadata.start) entry.start = metadata.start;
+    entry.end = metadata.end;
     if (metadata.location) entry.location = metadata.location;
     if (metadata.url) entry.url = metadata.url;
     if (metadata.tags?.length) entry.tags = metadata.tags;
 
-    const description = bodyLines.join('\n').trim();
-    if (description) entry.description = description;
     entries.push(entry);
   };
 
