@@ -45,9 +45,7 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
           <span className={styles.active}> / Experience</span>
         </div>
         <h2 className={styles.title}>Experience</h2>
-        <p className={styles.lead}>
-          A timeline of my professional experience, newest first.
-        </p>
+        <p className={styles.lead}>A timeline of my professional experience.</p>
       </div>
 
       <div className={styles.timeline}>
