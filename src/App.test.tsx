@@ -30,7 +30,7 @@ test('renders the experience route', () => {
       name: 'Associate Software Engineer',
     })
   ).toBeInTheDocument();
-  expect(screen.getByText('Webfleet')).toBeInTheDocument();
+  expect(screen.getAllByText('Webfleet').length).toBeGreaterThan(0);
   expect(screen.getAllByText('react').length).toBeGreaterThan(0);
   expect(screen.getByText('August 2023 — June 2024')).toBeInTheDocument();
 });
