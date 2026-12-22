@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 
@@ -9,30 +9,8 @@ import type { Experience as ExperienceEntry, PageProps } from '../types';
 const entries: ExperienceEntry[] = experienceData;
 
 const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const entryRefs = useRef<Array<HTMLElement | null>>([]);
-
   useEffect(() => {
     document.title = 'Experience';
-
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      observed => {
-        observed.forEach(entry => {
-          if (entry.isIntersecting) {
-            setActiveIndex(Number((entry.target as HTMLElement).dataset.index));
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -45% 0px' }
-    );
-
-    entryRefs.current.forEach(entry => {
-      if (entry) observer.observe(entry);
-    });
-
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -52,13 +30,7 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
         {entries.map((entry, index) => (
           <article
             key={`${entry.company}-${entry.role}-${entry.start ?? ''}-${entry.end}`}
-            ref={element => {
-              entryRefs.current[index] = element;
-            }}
-            data-index={index}
-            className={`${styles.entry} ${
-              activeIndex === index ? styles.active : ''
-            }`}
+            className={`${styles.entry} ${index === 0 ? styles.active : ''}`}
             aria-labelledby={`experience-role-${index}`}
           >
             <span className={styles.marker} aria-hidden='true' />
