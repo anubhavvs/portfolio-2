@@ -104,6 +104,22 @@ Commit both `experience/experience.md` and the updated `src/data/experience.json
 
 Deployed on Netlify from the `master` branch. `netlify.toml` runs `npm run build` and publishes the `build/` directory with Node 22.
 
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `master` and every pull request:
+
+1. `npm ci` (Node from `.nvmrc`, npm cache enabled)
+2. Lint, format check, typecheck, tests, production build
+3. On pushes to `master` only: deploys the exact `build/` artifact that passed CI to Netlify production via `netlify-cli` — no rebuild on Netlify, and broken code never deploys
+
+One-time setup for the deploy step:
+
+1. In Netlify: **User settings → Applications → Personal access token** to create a token, and note the site ID under **Site settings → General → Site ID**.
+2. In GitHub: **Settings → Secrets and variables → Actions** → add `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.
+3. In Netlify: **Site settings → Build & deploy → Continuous deployment → Stop auto publishing**, so Netlify doesn't also deploy on every push (which would bypass CI).
+
+Until the secrets are set, the deploy job warns and skips, and Netlify's own git deploy keeps working. Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm and Actions updates; enable branch protection on `master` requiring the CI check before merging.
+
 ## License
 
 [MIT](./LICENSE)
