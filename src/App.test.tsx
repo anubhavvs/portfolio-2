@@ -19,6 +19,22 @@ test('renders the blog route', () => {
   expect(screen.getByText(/My first Portfolio/i)).toBeInTheDocument();
 });
 
+test('renders the experience route', () => {
+  renderAt('/experience');
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Experience' })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', {
+      level: 3,
+      name: 'Associate Software Engineer',
+    })
+  ).toBeInTheDocument();
+  expect(screen.getAllByText('Webfleet').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('react').length).toBeGreaterThan(0);
+  expect(screen.getByText('August 2023 — June 2024')).toBeInTheDocument();
+});
+
 test('renders the post route for an existing slug', () => {
   renderAt('/post/first-blog');
   expect(screen.getByText(/I updated my portfolio/i)).toBeInTheDocument();

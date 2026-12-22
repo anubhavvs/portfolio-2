@@ -13,6 +13,7 @@ import Project from './Project';
 import Contact from './Contact';
 import Post from './Post';
 import Blog from './Blog';
+import Experience from './Experience';
 import NotFound from './NotFound';
 import type { HoverHandlers } from '../types';
 
@@ -68,6 +69,16 @@ const AnimatedRoutes = ({ mouseEnter, mouseLeave }: HoverHandlers) => {
         path='/projects'
         element={
           <Project
+            style={style}
+            mouseEnter={mouseEnter}
+            mouseLeave={mouseLeave}
+          />
+        }
+      />
+      <Route
+        path='/experience'
+        element={
+          <Experience
             style={style}
             mouseEnter={mouseEnter}
             mouseLeave={mouseLeave}

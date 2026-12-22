@@ -25,6 +25,16 @@ export type Project = {
   type?: string;
 };
 
+export type Experience = {
+  role: string;
+  company: string;
+  start?: string;
+  end: string;
+  location?: string;
+  url?: string;
+  tags?: string[];
+};
+
 export type HoverHandlers = {
   mouseEnter: () => void;
   mouseLeave: () => void;

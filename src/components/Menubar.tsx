@@ -45,6 +45,16 @@ const Menubar = ({
         <li>
           <a
             className={styles.menubar_link}
+            href='/experience'
+            onMouseEnter={mouseEnter}
+            onMouseLeave={mouseLeave}
+          >
+            Experience
+          </a>
+        </li>
+        <li>
+          <a
+            className={styles.menubar_link}
             href='/projects'
             onMouseEnter={mouseEnter}
             onMouseLeave={mouseLeave}

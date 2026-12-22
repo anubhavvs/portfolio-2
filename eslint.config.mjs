@@ -61,7 +61,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['public/main.js'],
+    files: ['public/main.js', 'public/experience.js'],
     languageOptions: {
       globals: globals.node,
       sourceType: 'commonjs',

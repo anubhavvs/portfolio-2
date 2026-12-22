@@ -1,0 +1,208 @@
+.experience {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 4rem;
+}
+
+.header {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 5rem;
+}
+
+.breadcrumb {
+  margin-bottom: 3.5rem;
+}
+
+.inactive {
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: #7a7a7a;
+}
+
+.active {
+  font-size: 2rem;
+  line-height: 3rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0.25em 0;
+}
+
+.lead {
+  font-family: 'Inter';
+  font-size: 1.875rem;
+  color: var(--content);
+  margin: 0.5em 0;
+  line-height: 30px;
+  max-width: 60ch;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.75rem;
+  width: 2px;
+  background: rgba(122, 122, 122, 0.35);
+}
+
+.entry {
+  position: relative;
+  padding-bottom: 5rem;
+  scroll-margin-top: 8rem;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.marker {
+  position: absolute;
+  /* Centered on the date line: 0.25em top margin + half of its 3rem line-height. */
+  top: 1.875rem;
+  left: calc(-3rem + 0.75rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid #7a7a7a;
+  background: var(--main);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.active .marker {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.entry_header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.period {
+  font-size: 1.5rem;
+  line-height: 3rem;
+  margin: 0.25em 0;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--content);
+}
+
+.active .period {
+  color: var(--text);
+}
+
+.number {
+  font-size: 1.25rem;
+  color: var(--content);
+  font-variant-numeric: tabular-nums;
+}
+
+.active .number {
+  color: var(--project_link);
+  font-weight: bold;
+}
+
+.role {
+  font-size: 2.125rem;
+  margin-top: 0.5em;
+  font-weight: bold;
+  color: var(--project_link);
+}
+
+.company {
+  font-family: 'Inter';
+  font-size: 1.75rem;
+  color: var(--content);
+  margin: 0.5em 0;
+}
+
+.company a {
+  color: var(--project_link);
+  font-weight: bold;
+}
+
+.location {
+  color: var(--content);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+
+.tags li {
+  margin: 0;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 3rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--content);
+}
+
+.tags li:not(:last-child)::after {
+  content: '·';
+  margin-left: 1rem;
+  opacity: 0.6;
+}
+
+@media screen and (min-width: 801px) {
+  .title {
+    font-size: 5.5rem;
+  }
+
+  .timeline {
+    padding-left: 4rem;
+  }
+
+  .timeline::before {
+    left: 1.5rem;
+  }
+
+  .marker {
+    left: calc(-4rem + 1.5rem);
+  }
+
+  .role {
+    font-size: 2.125rem;
+  }
+
+  .tags li {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    transition: none;
+  }
+}

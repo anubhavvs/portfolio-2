@@ -55,6 +55,7 @@ The dev server runs at the URL printed by Vite (usually `http://localhost:5173`)
 
 ```text
 posts/            Blog posts as Markdown with frontmatter
+experience/       Work experience as Markdown with frontmatter blocks
 public/           Static assets, Netlify CMS admin, redirects, blog generator
 src/
   components/     Shared UI components
@@ -74,6 +75,30 @@ npm run server
 ```
 
 Then commit both the markdown file and the updated `src/data/posts.json`.
+
+## Experience
+
+Work experience lives in `experience/experience.md`. Add entries newest first using a `---` frontmatter block:
+
+```md
+---
+role: Job title
+company: Organization
+start: 2024
+end: Present
+location: Optional location
+url: https://optional-company-link.example
+tags: React, TypeScript
+---
+```
+
+`role`, `company`, and `end` are required. `start` is optional for a current role whose start date is not shown. After editing, regenerate the committed data file:
+
+```bash
+npm run server
+```
+
+Commit both `experience/experience.md` and the updated `src/data/experience.json`.
 
 ## Deployment
 
