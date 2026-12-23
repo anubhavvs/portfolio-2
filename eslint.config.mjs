@@ -12,7 +12,9 @@ export default defineConfig([
     'coverage',
     'graphify-out',
     'node_modules',
-    'src/data/posts.json',
+    'dist/**',
+    '.sanity/**',
+    '.omo/**',
   ]),
   {
     files: ['**/*.{js,jsx,mjs}'],

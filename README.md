@@ -2,14 +2,20 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/066e6d92-cd83-4b91-a43f-9ee0c890d3b7/deploy-status)](https://app.netlify.com/sites/anubhavvs/deploys)
 
-Personal portfolio and blog site built with Vite and React.
+Personal portfolio and blog site built with Vite and React, with content managed in Sanity.
+
+## How content works
+
+All site content — projects, experience, rich-text blog posts, profile, contact page, navigation, socials, and site metadata — lives in a Sanity Content Lake. A local-only Sanity Studio (`npm run studio`) is used to edit and publish it. The theme and all styling stay in code.
+
+At build time the site fetches the latest published content from the Content Lake and writes it to `src/data/content.json`, which is generated but committed. When no Sanity environment is configured, the build keeps the committed snapshot with a warning.
 
 ## Built With
 
 - [Vite](https://vite.dev/)
 - [React](https://react.dev/)
 - [React Router](https://reactrouter.com/)
-- [React Markdown](https://www.npmjs.com/package/react-markdown)
+- [Sanity](https://www.sanity.io/) (Content Lake + local Studio) and [@portabletext/react](https://www.npmjs.com/package/@portabletext/react)
 - [React Spring](https://www.react-spring.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Reading time](https://www.npmjs.com/package/reading-time)
@@ -17,8 +23,9 @@ Personal portfolio and blog site built with Vite and React.
 
 ## Requirements
 
-- Node.js 22 (pinned in `.nvmrc`, matches `netlify.toml`) — minimum supported by `engines` is `>=20.19.0`
+- Node.js **>=22.21.0** (required by `engines`; Sanity 7 floor). `.nvmrc` and the Netlify deploy stay on Node 22.
 - npm
+- A Sanity project you own (see Getting Started)
 
 If you use nvm:
 
@@ -27,6 +34,13 @@ nvm use
 ```
 
 ## Getting Started
+
+1. Create a Sanity project at [sanity.io/manage](https://www.sanity.io/manage) with a dataset named `production`.
+2. Copy `.env.example` to `.env` and set:
+   - `SANITY_STUDIO_PROJECT_ID` — your Sanity project ID
+   - `SANITY_STUDIO_DATASET` — defaults to `production`
+   - `SANITY_API_WRITE_TOKEN` — optional, only needed locally to run the migration script; never commit it
+3. Install dependencies and start:
 
 ```bash
 npm install
@@ -37,68 +51,47 @@ The dev server runs at the URL printed by Vite (usually `http://localhost:5173`)
 
 ## Scripts
 
-| Command                | Description                                               |
-| ---------------------- | --------------------------------------------------------- |
-| `npm start`            | Start the Vite dev server (does not regenerate blog data) |
-| `npm run server`       | Regenerate `src/data/posts.json` from `posts/*.md`        |
-| `npm run build`        | Regenerate blog data, typecheck, then build to `build/`   |
-| `npm run preview`      | Preview the production build locally                      |
-| `npm run typecheck`    | Type-check with `tsc --noEmit`                            |
-| `npm test`             | Run the Vitest suite once                                 |
-| `npm run test:watch`   | Run Vitest in watch mode                                  |
-| `npm run lint`         | Lint with ESLint                                          |
-| `npm run lint:fix`     | Lint and auto-fix issues                                  |
-| `npm run format`       | Format files with Prettier                                |
-| `npm run format:check` | Check formatting with Prettier                            |
+| Command                | Description                                                                                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run content`      | One-time fetch of published Sanity content into `src/data/content.json` (a public dataset needs no read token)                                              |
+| `npm run migrate`      | Migrate `scripts/fixtures/legacy-content.json` into the Content Lake; `-- --dry-run` previews without writing; a live run requires `SANITY_API_WRITE_TOKEN` |
+| `npm run studio`       | Run the Sanity Studio locally (local-only; not deployed)                                                                                                    |
+| `npm run studio:build` | Build the Sanity Studio (outputs local `dist/` and `.sanity/` artifacts)                                                                                    |
+| `npm start`            | Start the Vite dev server (does not regenerate content)                                                                                                     |
+| `npm run build`        | Fetch live content when Sanity env is set, otherwise keep the committed snapshot with a warning; then typecheck and build to `build/`                       |
+| `npm run preview`      | Preview the production build locally                                                                                                                        |
+| `npm run typecheck`    | Type-check with `tsc --noEmit`                                                                                                                              |
+| `npm test`             | Run the Vitest suite once                                                                                                                                   |
+| `npm run test:watch`   | Run Vitest in watch mode                                                                                                                                    |
+| `npm run lint`         | Lint with ESLint                                                                                                                                            |
+| `npm run lint:fix`     | Lint and auto-fix issues                                                                                                                                    |
+| `npm run format`       | Format files with Prettier                                                                                                                                  |
+| `npm run format:check` | Check formatting with Prettier                                                                                                                              |
 
-## Project Structure
+## Publishing content
 
-```text
-posts/            Blog posts as Markdown with frontmatter
-experience/       Work experience as Markdown with frontmatter blocks
-public/           Static assets, Netlify CMS admin, redirects, blog generator
-src/
-  components/     Shared UI components
-  pages/          Route pages and page-level styles
-  common/         Shared layout and styles
-  hooks/          Custom hooks
-  data/           Generated posts.json and hand-maintained projects.json
-  assets/         SVG assets
-```
+1. Edit and publish in Sanity Studio (`npm run studio`).
+2. A Sanity webhook calls a Netlify build hook.
+3. Netlify runs `npm run build`, which fetches the latest published content and builds the site.
 
-## Blog
+Setup:
 
-Posts live in `posts/*.md` with `---` frontmatter. After adding or editing a post, regenerate the committed data file:
+1. In Netlify: **Site settings → Build & deploy → Build hooks** → create a build hook and copy its URL.
+2. In Sanity Manage: **API → Webhooks** → create a webhook that sends a POST (or GET) to the build hook URL on publish.
+3. In Netlify: **Site settings → Environment variables** → set `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` so the build can fetch live content.
+4. Optional (live fetch in CI): in GitHub, **Settings → Secrets and variables → Actions → Variables** → add `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`. If unset or empty, CI builds keep the committed snapshot. Never add write tokens or secrets to CI.
 
-```bash
-npm run server
-```
+## Images and content model
 
-Then commit both the markdown file and the updated `src/data/posts.json`.
+- Existing images remain plain URL strings (`contentImage` with `url`/`alt`), so current paths keep working unchanged.
+- Future uploads use Sanity asset references, which the build resolves to CDN URLs (with auto format and 1200px width).
+- Post bodies are Portable Text (paragraphs, lists, headings, code blocks) instead of Markdown.
+- Routes are unchanged, including `/post/:id`, and the `/post/first-blog` slug is preserved.
 
-## Experience
+## Local artifacts
 
-Work experience lives in `experience/experience.md`. Add entries newest first using a `---` frontmatter block:
-
-```md
----
-role: Job title
-company: Organization
-start: 2024
-end: Present
-location: Optional location
-url: https://optional-company-link.example
-tags: React, TypeScript
----
-```
-
-`role`, `company`, and `end` are required. `start` is optional for a current role whose start date is not shown. After editing, regenerate the committed data file:
-
-```bash
-npm run server
-```
-
-Commit both `experience/experience.md` and the updated `src/data/experience.json`.
+- `dist/` and `.sanity/` are local Sanity Studio build artifacts — ignored by ESLint and Prettier only; do not commit them and remove them when cleaning up.
+- `.omo/` is loop evidence and is ignored by formatting and lint.
 
 ## Deployment
 
@@ -109,7 +102,7 @@ Deployed on Netlify from the `master` branch. `netlify.toml` runs `npm run build
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `master` and every pull request:
 
 1. `npm ci` (Node from `.nvmrc`, npm cache enabled)
-2. Lint, format check, typecheck, tests, production build
+2. Lint, format check, typecheck, tests, production build (with optional `SANITY_STUDIO_PROJECT_ID` / `SANITY_STUDIO_DATASET` repository variables; unset means the committed snapshot)
 3. On pushes to `master` only: deploys the exact `build/` artifact that passed CI to Netlify production via `netlify-cli` — no rebuild on Netlify, and broken code never deploys
 
 One-time setup for the deploy step:
