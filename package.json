@@ -13,7 +13,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-feather": "^2.0.10",
-    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.8",
     "reading-time": "^1.2.0",
     "sanity": "^7.1.0",
@@ -33,7 +32,6 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "server": "node public/main.js",
     "studio": "sanity dev",
     "studio:build": "sanity build"
   },
@@ -74,5 +72,6 @@
     "vite": "^8.4.4",
     "vite-plugin-svgr": "^4.5.0",
     "vitest": "^4.1.12"
-  }
+  },
+  "type": "module"
 }

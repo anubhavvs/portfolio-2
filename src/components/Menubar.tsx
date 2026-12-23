@@ -2,6 +2,7 @@ import React from 'react';
 
 import styles from './Navbar.module.css';
 import { useSpring, animated, config } from '@react-spring/web';
+import { siteSettings } from '../content/content';
 import type { HoverHandlers } from '../types';
 
 type MenubarProps = HoverHandlers & {
@@ -32,56 +33,18 @@ const Menubar = ({
         Close
       </button>
       <ul>
-        <li>
-          <a
-            className={styles.menubar_link}
-            href='/'
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-          >
-            Home
-          </a>
-        </li>
-        <li>
-          <a
-            className={styles.menubar_link}
-            href='/experience'
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-          >
-            Experience
-          </a>
-        </li>
-        <li>
-          <a
-            className={styles.menubar_link}
-            href='/projects'
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-          >
-            Work & Projects
-          </a>
-        </li>
-        <li>
-          <a
-            className={styles.menubar_link}
-            href='/blog'
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-          >
-            Blog
-          </a>
-        </li>
-        <li>
-          <a
-            className={styles.menubar_link}
-            href='/contact'
-            onMouseEnter={mouseEnter}
-            onMouseLeave={mouseLeave}
-          >
-            Contact
-          </a>
-        </li>
+        {siteSettings.navigation.map(item => (
+          <li key={item.path}>
+            <a
+              className={styles.menubar_link}
+              href={item.path}
+              onMouseEnter={mouseEnter}
+              onMouseLeave={mouseLeave}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </animated.div>
   );

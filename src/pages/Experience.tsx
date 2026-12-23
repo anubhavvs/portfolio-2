@@ -2,11 +2,11 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 
-import experienceData from '../data/experience.json';
 import styles from './Experience.module.css';
-import type { Experience as ExperienceEntry, PageProps } from '../types';
+import { experience } from '../content/content';
+import type { PageProps } from '../types';
 
-const entries: ExperienceEntry[] = experienceData;
+const entries = experience;
 
 const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
@@ -29,7 +29,7 @@ const Experience = ({ style, mouseEnter, mouseLeave }: PageProps) => {
       <div className={styles.timeline}>
         {entries.map((entry, index) => (
           <article
-            key={`${entry.company}-${entry.role}-${entry.start ?? ''}-${entry.end}`}
+            key={entry.id}
             className={`${styles.entry} ${index === 0 ? styles.active : ''}`}
             aria-labelledby={`experience-role-${index}`}
           >

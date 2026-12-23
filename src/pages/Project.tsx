@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 
 import styles from './Project.module.css';
-import projectsData from '../data/projects.json';
 import Chevron from '../assets/chevron_right.svg?react';
+import { projects } from '../content/content';
 import { useEffect } from 'react';
-import type { PageProps, Project as ProjectData } from '../types';
-
-const projects: ProjectData[] = projectsData;
+import type { PageProps } from '../types';
 
 const Project = ({ style, mouseEnter, mouseLeave }: PageProps) => {
   useEffect(() => {
@@ -34,11 +32,11 @@ const Project = ({ style, mouseEnter, mouseLeave }: PageProps) => {
       </div>
       <div className={styles.projects}>
         {projects.map(project => (
-          <div key={project.key} className={styles.project}>
+          <div key={project.id} className={styles.project}>
             <div className={styles.project_image}>
               <img
-                src={project.image}
-                alt=''
+                src={project.image.src}
+                alt={project.image.alt}
                 className={styles.project_screenshot}
               />
             </div>

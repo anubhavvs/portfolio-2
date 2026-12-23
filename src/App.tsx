@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { animated, useSpring } from '@react-spring/web';
 
 import Container from './common/Container';
@@ -6,6 +6,7 @@ import Main from './pages/Main';
 import Navbar from './components/Navbar';
 import Menubar from './components/Menubar';
 import useEventListener from './hooks/use-event-listener';
+import { content } from './content/content';
 import 'highlight.js/styles/night-owl.css';
 
 const App = () => {
@@ -43,6 +44,12 @@ const App = () => {
   };
 
   useEventListener('mousemove', handler);
+
+  useEffect(() => {
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', content.siteSettings.metaDescription);
+  }, []);
 
   return (
     <>

@@ -12,11 +12,26 @@ test('renders the site navigation on the home route', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'Anubhav Saha' })
   ).toBeInTheDocument();
+  expect(screen.getByLabelText('GitHub profile link')).toHaveAttribute(
+    'href',
+    'https://github.com/anubhavvs'
+  );
+  expect(screen.getByLabelText('LinkedIn Prfile link')).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/anubhavvs/'
+  );
 });
 
 test('renders the blog route', () => {
   renderAt('/blog');
   expect(screen.getByText(/My first Portfolio/i)).toBeInTheDocument();
+  expect(screen.getByText('November 07, 2020')).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      "I updated my portfolio and added blog section. This is my first blog. I'm pretty excited...."
+    )
+  ).toBeInTheDocument();
+  expect(screen.getByText('Reading Time ~ 0 mins.')).toBeInTheDocument();
 });
 
 test('renders the experience route', () => {
