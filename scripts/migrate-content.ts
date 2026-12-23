@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/**
- * One-shot migration: reads scripts/fixtures/legacy-content.json and produces
- * deterministic createOrReplace mutations for the Sanity Content Lake.
- *
- *   --dry-run   Print the mutation JSON to stdout. No network, no env needed.
- *   (live)      Requires SANITY_STUDIO_PROJECT_ID, SANITY_STUDIO_DATASET and
- *               SANITY_API_WRITE_TOKEN; applies via @sanity/client mutate().
- *
- * Repeated runs (dry-run output or applied documents) are byte-identical.
- */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -142,11 +132,6 @@ export type CodeBlock = {
 
 export type PostBodyBlock = ParagraphBlock | CodeBlock;
 
-/**
- * Converts a small markdown subset into Portable Text blocks with
- * deterministic keys: paragraphs, # headings (h2-h4), `-`/`*` bullets and
- * ``` fenced code blocks. Each non-empty plain line is one paragraph.
- */
 export function markdownToPortableText(markdown: string): PostBodyBlock[] {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const blocks: PostBodyBlock[] = [];
@@ -185,7 +170,7 @@ export function markdownToPortableText(markdown: string): PostBodyBlock[] {
         code.push(lines[index] ?? '');
         index++;
       }
-      index++; // closing fence
+      index++;
       blocks.push({
         _type: 'codeBlock',
         _key: nextKey('block'),

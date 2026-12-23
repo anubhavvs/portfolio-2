@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/**
- * Fetches and validates site content from the Sanity Content Lake (or a local
- * fixture) and writes the normalized result to src/data/content.json.
- *
- * Modes:
- *   --fixture <path>        Transform a raw fixture file, no network or env.
- *   --output <path>         Override the default output (src/data/content.json).
- *   --allow-snapshot        When env is absent and the output snapshot exists,
- *                           warn and exit 0 without touching it; when env is
- *                           present, fetch live like usual.
- *
- * Live mode requires SANITY_STUDIO_PROJECT_ID and SANITY_STUDIO_DATASET.
- * Output is only written after the full payload validates.
- */
 import { parseArgs } from 'node:util';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

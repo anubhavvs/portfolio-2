@@ -4,15 +4,6 @@ import type {
   PortableTextBlock,
 } from '@portabletext/types';
 
-/**
- * Raw-boundary contract for the Sanity Content Lake query result.
- *
- * The schemas below accept the shapes Sanity actually returns
- * (`_id`, `_type`, `_key`, slug objects, contentImage objects with either an
- * uploaded asset reference or a plain URL) and normalize them into the
- * `SiteContent` shape consumed by the site.
- */
-
 export const navigationPaths = [
   '/',
   '/experience',
@@ -129,14 +120,6 @@ const rawContentImage = z.looseObject({
 
 export type RawContentImage = z.infer<typeof rawContentImage>;
 
-/**
- * Normalizes a contentImage object into `{ src, alt }`.
- *
- * A non-empty `url` wins (fixture/legacy images); otherwise the uploaded
- * asset `_ref` is resolved through `options.resolveAssetUrl`
- * (@sanity/image-url). The value fails validation with a readable error when
- * neither source is present.
- */
 function contentImageSchema(options: CreateSiteContentSchemaOptions) {
   return rawContentImage.transform((raw, ctx) => {
     const url = raw.url?.trim();
@@ -189,10 +172,6 @@ function byOrderAsc(a: { order: number }, b: { order: number }): number {
 }
 
 export type CreateSiteContentSchemaOptions = {
-  /**
-   * Resolves an uploaded Sanity asset reference (e.g. `image-abc-2000x1500-jpg`)
-   * into a CDN URL. Required only when documents may contain uploaded assets.
-   */
   resolveAssetUrl?: (ref: string) => string;
 };
 
@@ -205,11 +184,6 @@ export type RawSiteContent = {
   posts: unknown[];
 };
 
-/**
- * Builds a schema that validates a raw Sanity query result and returns the
- * normalized `SiteContent`. Projects and experience are sorted by `order`
- * ascending, posts by `date` descending.
- */
 export function createSiteContentSchema(
   options: CreateSiteContentSchemaOptions = {}
 ): z.ZodType<SiteContent> {
