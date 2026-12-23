@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { animated } from '@react-spring/web';
 
 import styles from './Contact.module.css';
+import { contact } from '../content/content';
 import Social from './Social';
 import { useEffect } from 'react';
 import type { PageProps } from '../types';
@@ -27,18 +28,14 @@ const Contact = ({ style, mouseEnter, mouseLeave }: PageProps) => {
       <section className={styles.main}>
         <div className={styles.image}>
           <figure>
-            <img src='/picture/me.jpg' alt='anubhav saha' />
+            <img src={contact.image.src} alt={contact.image.alt} />
           </figure>
         </div>
         <div className={styles.contact_content}>
           <header>
             <h2 className={styles.heading}>Have a question?</h2>
           </header>
-          <p className={styles.contact_bait}>
-            I'm currently available for internships or part-time work, but will
-            treat messages based on how interesting they sound. Send me a mail
-            and I'll respond in 24 hours!
-          </p>
+          <p className={styles.contact_bait}>{contact.body}</p>
 
           <div className={styles.contact_options}>
             <div className={styles.contact_option}>
@@ -46,7 +43,7 @@ const Contact = ({ style, mouseEnter, mouseLeave }: PageProps) => {
               <a
                 onMouseEnter={mouseEnter}
                 onMouseLeave={mouseLeave}
-                href='mailto:anubhavvsaha2001@gmail.com'
+                href={`mailto:${contact.email}`}
               >
                 click_here
               </a>

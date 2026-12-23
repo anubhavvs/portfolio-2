@@ -1,19 +1,15 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Markdown from 'react-markdown';
 import { animated } from '@react-spring/web';
 import readingTime from 'reading-time';
-import postsData from '../data/posts.json';
-import styles from './Blog.module.css';
-import type { PageProps, Post } from '../types';
 
-const postlist: Post[] = postsData;
+import styles from './Blog.module.css';
+import { posts } from '../content/content';
+import { portableTextToPlainText } from '../lib/portable-text-plain';
+import { formatPostDate } from '../lib/format-date';
+import type { PageProps } from '../types';
 
 const PostList = ({ style, mouseEnter, mouseLeave }: PageProps) => {
-  const excerptList = postlist.map(post => {
-    return post.content.split(' ').slice(0, 20).join(' ') + '...';
-  });
-
   useEffect(() => {
     document.title = 'Blog';
   }, []);
@@ -27,11 +23,15 @@ const PostList = ({ style, mouseEnter, mouseLeave }: PageProps) => {
           </Link>
           <span className={styles.active}> / Blog</span>
         </div>
-        {postlist.length &&
-          postlist.map((post, i) => {
-            const time = Math.floor(readingTime(post.content).minutes);
+        {posts.length > 0 &&
+          posts.map(post => {
+            const plainText = portableTextToPlainText(post.body);
+            const excerpt =
+              plainText.split(/\s+/).filter(Boolean).slice(0, 20).join(' ') +
+              '...';
+            const time = Math.floor(readingTime(plainText).minutes);
             return (
-              <div key={i} className={styles.post}>
+              <div key={post.id} className={styles.post}>
                 <Link
                   tabIndex={-1}
                   className={styles.card_link}
@@ -39,13 +39,13 @@ const PostList = ({ style, mouseEnter, mouseLeave }: PageProps) => {
                 />
                 <div>
                   <h2 className={styles.post_title}>{post.title}.</h2>
-                  <p>{post.date}</p>
+                  <p>{formatPostDate(post.date)}</p>
                 </div>
                 <div className={styles.post_excerpt}>
-                  <Markdown>{excerptList[i]}</Markdown>
+                  <p>{excerpt}</p>
                 </div>
                 <div className={styles.post_tags}>
-                  {(post.tags ?? []).map((tag, i) => {
+                  {post.tags.map((tag, i) => {
                     return (
                       <p key={i} className={styles.post_tag}>
                         {tag}

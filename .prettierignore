@@ -3,4 +3,6 @@ build
 coverage
 graphify-out
 package-lock.json
-src/data/posts.json
+.omo
+dist
+.sanity

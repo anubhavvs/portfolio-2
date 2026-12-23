@@ -5,6 +5,7 @@ import Night from '../assets/night.svg?react';
 
 import styles from './Navbar.module.css';
 import useStickyState from '../hooks/use-sticky';
+import { siteSettings } from '../content/content';
 import type { HoverHandlers, Theme } from '../types';
 
 type NavbarProps = HoverHandlers & {
@@ -52,7 +53,7 @@ const Navbar = ({ toggleMenubar, mouseEnter, mouseLeave }: NavbarProps) => {
           </div>
         )}
         <a href='/'>
-          <h1 className={styles.logo_text}>Anubhav Saha</h1>
+          <h1 className={styles.logo_text}>{siteSettings.siteName}</h1>
         </a>
       </div>
       <div className={styles.button_wrapper}>
