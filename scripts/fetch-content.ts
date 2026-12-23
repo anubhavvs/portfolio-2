@@ -57,13 +57,18 @@ function writeOutput(outputPath: string, content: SiteContent): void {
   writeFileSync(outputPath, `${JSON.stringify(content, null, 2)}\n`);
 }
 
-async function fetchLive(projectId: string, dataset: string): Promise<unknown> {
+function fetchLive(
+  projectId: string,
+  dataset: string,
+  token: string | undefined
+): Promise<unknown> {
   const client = createClient({
     projectId,
     dataset,
     apiVersion: API_VERSION,
     perspective: 'published',
     useCdn: false,
+    ...(token === undefined ? {} : { token }),
   });
   return client.fetch(QUERY);
 }
@@ -85,6 +90,14 @@ function parse(raw: unknown): SiteContent {
     fail(`Content validation failed:\n${formatSchemaError(result.error)}`);
   }
   return result.data;
+}
+
+function readToken(): string | undefined {
+  return (
+    process.env['SANITY_API_READ_TOKEN']?.trim() ||
+    process.env['SANITY_API_WRITE_TOKEN']?.trim() ||
+    undefined
+  );
 }
 
 function envProjectId(): string {
@@ -140,7 +153,7 @@ async function main(): Promise<void> {
     Boolean(process.env['SANITY_STUDIO_DATASET']);
 
   if (hasEnv) {
-    const raw = await fetchLive(envProjectId(), envDataset());
+    const raw = await fetchLive(envProjectId(), envDataset(), readToken());
     const content = parse(raw);
     writeOutput(outputPath, content);
     console.log(

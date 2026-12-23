@@ -21,9 +21,9 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "node scripts/fetch-content.ts --allow-snapshot && tsc --noEmit && vite build",
-    "content": "node scripts/fetch-content.ts",
-    "migrate": "node scripts/migrate-content.ts",
+    "build": "node --env-file-if-exists=.env scripts/fetch-content.ts --allow-snapshot && tsc --noEmit && vite build",
+    "content": "node --env-file-if-exists=.env scripts/fetch-content.ts",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate-content.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

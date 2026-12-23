@@ -39,8 +39,10 @@ nvm use
 2. Copy `.env.example` to `.env` and set:
    - `SANITY_STUDIO_PROJECT_ID` — your Sanity project ID
    - `SANITY_STUDIO_DATASET` — defaults to `production`
+   - `SANITY_API_READ_TOKEN` — required at build time if the dataset is private; use a read-only Viewer token, never a write token
    - `SANITY_API_WRITE_TOKEN` — optional, only needed locally to run the migration script; never commit it
-3. Install dependencies and start:
+
+The `content`, `migrate`, and `build` npm scripts load `.env` automatically when it exists; values supplied by the shell or CI environment take precedence. `sanity` and Vite also load `.env`. 3. Install dependencies and start:
 
 ```bash
 npm install
@@ -53,7 +55,7 @@ The dev server runs at the URL printed by Vite (usually `http://localhost:5173`)
 
 | Command                | Description                                                                                                                                                 |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run content`      | One-time fetch of published Sanity content into `src/data/content.json` (a public dataset needs no read token)                                              |
+| `npm run content`      | One-time fetch of published Sanity content into `src/data/content.json` (public datasets need no read token; private datasets use `SANITY_API_READ_TOKEN`)  |
 | `npm run migrate`      | Migrate `scripts/fixtures/legacy-content.json` into the Content Lake; `-- --dry-run` previews without writing; a live run requires `SANITY_API_WRITE_TOKEN` |
 | `npm run studio`       | Run the Sanity Studio locally (local-only; not deployed)                                                                                                    |
 | `npm run studio:build` | Build the Sanity Studio (outputs local `dist/` and `.sanity/` artifacts)                                                                                    |
@@ -78,8 +80,8 @@ Setup:
 
 1. In Netlify: **Site settings → Build & deploy → Build hooks** → create a build hook and copy its URL.
 2. In Sanity Manage: **API → Webhooks** → create a webhook that sends a POST (or GET) to the build hook URL on publish.
-3. In Netlify: **Site settings → Environment variables** → set `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` so the build can fetch live content.
-4. Optional (live fetch in CI): in GitHub, **Settings → Secrets and variables → Actions → Variables** → add `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`. If unset or empty, CI builds keep the committed snapshot. Never add write tokens or secrets to CI.
+3. In Netlify: **Site settings → Environment variables** → set `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` so the build can fetch live content. If the dataset is private, also set `SANITY_API_READ_TOKEN` to a read-only Viewer token; never set `SANITY_API_WRITE_TOKEN` in Netlify.
+4. Optional (live fetch in CI): in GitHub, **Settings → Secrets and variables → Actions → Variables** → add `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`. If unset or empty, CI builds keep the committed snapshot. For a private dataset, keep these unset (the workflow does not pass a read token); never add write tokens or secrets to CI.
 
 ## Images and content model
 
