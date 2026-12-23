@@ -11,8 +11,9 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "sanity.config.ts", "sanity.cli.ts"]
+  "include": ["src", "scripts", "sanity.config.ts", "sanity.cli.ts"]
 }
