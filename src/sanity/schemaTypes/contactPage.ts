@@ -17,11 +17,5 @@ export const contactPage = defineType({
       type: 'text',
       validation: rule => rule.required(),
     }),
-    defineField({
-      name: 'email',
-      title: 'Email',
-      type: 'string',
-      validation: rule => rule.required().email(),
-    }),
   ],
 });

@@ -10,7 +10,7 @@ Personal portfolio site: Vite 8 + React 19, React Router 7, react-spring 10, San
 
 ## Commands
 
-- `npm start` — Vite dev server. Does **not** regenerate content; content comes from `src/data/content.json` (or a live Sanity fetch at build time).
+- `npm start` — Vite dev server. Does **not** regenerate content; content comes from `src/data/content.json` (or a live Sanity fetch at build time). Contact form POSTs to `/api/contact` run the same Netlify function handler locally using `.env` credentials.
 - `npm run content` — one-time fetch of published Sanity content into `src/data/content.json`; public datasets need no read token, private datasets use `SANITY_API_READ_TOKEN`.
 - `npm run migrate` — migrate `scripts/fixtures/legacy-content.json` into the Content Lake (`-- --dry-run` previews; a live run needs `SANITY_API_WRITE_TOKEN` in `.env`).
 - `npm run studio` — run the Sanity Studio locally (local-only; not deployed).
@@ -30,11 +30,12 @@ Personal portfolio site: Vite 8 + React 19, React Router 7, react-spring 10, San
 
 ## Sanity CMS pipeline
 
-- Content types (project, experience, post with Portable Text body, profile, contactPage, navigation, socials, siteSettings) are defined in `src/sanity/schemaTypes`; Studio config lives in `sanity.config.ts` and `sanity.cli.ts`.
+- Content types (project, experience, post with Portable Text body, profile, contactPage, navigation, socials, siteSettings) are defined in `src/sanity/schemaTypes`; Studio config lives in `sanity.config.ts` and `sanity.cli.ts`. The contact page no longer carries an email field: its destination address lives only in server-side env (`CONTACT_TO_EMAIL`).
 - Build-time fetch (`scripts/fetch-content.ts`) queries the Content Lake and writes `src/data/content.json` — **generated but committed; never hand-edit it**. Fixture content for tests and migration lives in `scripts/fixtures/`.
 - The Studio is local-only (`npm run studio`); publishing in the Studio triggers a Sanity webhook → Netlify build hook → build fetches the latest published content.
 - Images: existing content uses URL strings (`contentImage` with `url`/`alt`); uploaded assets use Sanity asset references resolved to CDN URLs at build.
 - Post bodies are Portable Text, rendered via `src/lib/portable-text.tsx` (tests in `src/lib/portable-text.test.tsx`).
+- Contact form: `src/components/ContactForm.tsx` posts `{ message, website }` JSON to `/api/contact`; `netlify/functions/contact.ts` validates it, absorbs a hidden honeypot trap, and sends via Resend using `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and optional `CONTACT_FROM_EMAIL`. A Vite middleware mounts the same handler for `npm start` and `npm run preview`. Tests live in `src/components/ContactForm.test.tsx`, `src/App.test.tsx`, and `netlify/contact.test.ts`.
 - Routes are unchanged, including `/post/:id`, and the `/post/first-blog` slug is preserved.
 - A metadata plugin (`vite.config.mjs` html transform) injects site name/meta description into `index.html` from the content snapshot.
 
@@ -47,6 +48,6 @@ Legacy removals: the `posts/` and `experience/` markdown sources, `public/main.j
 - Shared page prop types (`Theme`, `HoverHandlers`, `AnimatedPageStyle`, `PageProps`) live in `src/types.ts`; `Post`, `Project`, and `Experience` are re-exported from `src/content/schema.ts`. Vite client and SVG module declarations live in `src/vite-env.d.ts`.
 - `src/App.tsx` drives a custom cursor and menu overlay; each page receives `style`, `mouseEnter`, `mouseLeave` props for transitions/cursor.
 - `public/_redirects` (`/* /index.html 200`) provides the Netlify SPA fallback; keep it if adding routes.
-- `.env` (from `.env.example`) holds `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`, optional `SANITY_API_READ_TOKEN` (read-only Viewer token for private dataset builds; never commit), and optional `SANITY_API_WRITE_TOKEN` (local migration only; never commit).
+- `.env` (from `.env.example`) holds `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`, optional `SANITY_API_READ_TOKEN` (read-only Viewer token for private dataset builds; never commit), optional `SANITY_API_WRITE_TOKEN` (local migration only; never commit), plus contact form settings `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and optional `CONTACT_FROM_EMAIL` (also configured in Netlify for production; never commit them).
 - The `content`, `migrate`, and `build` npm scripts load `.env` automatically with Node's `--env-file-if-exists=.env`; shell/CI env values take precedence. `sanity` and Vite also load `.env`.
-- Deploy target is Netlify tied to the `master` branch (see README badge, `netlify.toml`). CI (`.github/workflows/ci.yml`) can pass optional `SANITY_STUDIO_PROJECT_ID`/`SANITY_STUDIO_DATASET` repository variables into the build step; unset means the committed snapshot is used. For a private dataset, keep CI variables unset because the workflow does not pass a read token.
+- Deploy target is Netlify tied to the `master` branch (see README badge, `netlify.toml`). `netlify.toml` declares `[functions] directory = "netlify/functions"`; CI uploads `netlify/functions` alongside `build/` and deploys with `--functions=netlify/functions`. CI (`.github/workflows/ci.yml`) can pass optional `SANITY_STUDIO_PROJECT_ID`/`SANITY_STUDIO_DATASET` repository variables into the build step; unset means the committed snapshot is used. For a private dataset, keep CI variables unset because the workflow does not pass a read token. Contact form secrets live only in Netlify environment variables.

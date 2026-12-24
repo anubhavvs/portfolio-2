@@ -45,7 +45,6 @@ export const legacyContentSchema = z.looseObject({
   contact: z.looseObject({
     image: legacyImageSchema,
     body: z.string().min(1),
-    email: z.email(),
   }),
   projects: z.array(
     z.looseObject({
@@ -246,7 +245,6 @@ export function buildMutations(legacy: LegacyContent): Mutation[] {
       _type: 'contactPage',
       image: contentImage(legacy.contact.image.url, legacy.contact.image.alt),
       body: legacy.contact.body,
-      email: legacy.contact.email,
     },
   });
 

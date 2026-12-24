@@ -84,6 +84,8 @@ describe('buildMutations (dry-run transform)', () => {
       url: '/picture/me.jpg',
       alt: 'Anubhav Saha',
     });
+    const contactPage = docs[2];
+    expect(contactPage).not.toHaveProperty('email');
   });
 });
 

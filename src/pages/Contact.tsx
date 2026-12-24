@@ -4,6 +4,7 @@ import { animated } from '@react-spring/web';
 
 import styles from './Contact.module.css';
 import { contact } from '../content/content';
+import ContactForm from '../components/ContactForm';
 import Social from './Social';
 import { useEffect } from 'react';
 import type { PageProps } from '../types';
@@ -37,19 +38,8 @@ const Contact = ({ style, mouseEnter, mouseLeave }: PageProps) => {
           </header>
           <p className={styles.contact_bait}>{contact.body}</p>
 
-          <div className={styles.contact_options}>
-            <div className={styles.contact_option}>
-              <p>Email</p>
-              <a
-                onMouseEnter={mouseEnter}
-                onMouseLeave={mouseLeave}
-                href={`mailto:${contact.email}`}
-              >
-                click_here
-              </a>
-            </div>
-          </div>
           <Social mouseEnter={mouseEnter} mouseLeave={mouseLeave} />
+          <ContactForm />
         </div>
       </section>
     </animated.section>
