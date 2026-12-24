@@ -58,7 +58,7 @@ describe('contact Netlify function', () => {
     expect(JSON.parse(String(init.body))).toEqual({
       from: 'Portfolio <contact@example.test>',
       to: 'owner@example.test',
-      subject: 'New message from your portfolio',
+      subject: 'New Message (anubhavvs.dev)',
       text: 'Hello there',
     });
   });
