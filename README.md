@@ -6,7 +6,7 @@ Personal portfolio and blog site built with Vite and React, with content managed
 
 ## How content works
 
-All site content — projects, experience, rich-text blog posts, profile, contact page, navigation, socials, and site metadata — lives in a Sanity Content Lake. A local-only Sanity Studio (`npm run studio`) is used to edit and publish it. The theme and all styling stay in code.
+All site content — projects, experience, rich-text blog posts, profile, contact page copy and image, navigation, socials, and site metadata — lives in a Sanity Content Lake. A local-only Sanity Studio (`npm run studio`) is used to edit and publish it. The theme and all styling stay in code. Contact-form submissions go through a Netlify Function and Resend; the contact email address is not part of site content.
 
 At build time the site fetches the latest published content from the Content Lake and writes it to `src/data/content.json`, which is generated but committed. When no Sanity environment is configured, the build keeps the committed snapshot with a warning.
 
@@ -41,6 +41,7 @@ nvm use
    - `SANITY_STUDIO_DATASET` — defaults to `production`
    - `SANITY_API_READ_TOKEN` — required at build time if the dataset is private; use a read-only Viewer token, never a write token
    - `SANITY_API_WRITE_TOKEN` — optional, only needed locally to run the migration script; never commit it
+   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` — contact form configuration; see [Contact form](#contact-form)
 
 The `content`, `migrate`, and `build` npm scripts load `.env` automatically when it exists; values supplied by the shell or CI environment take precedence. `sanity` and Vite also load `.env`. 3. Install dependencies and start:
 
@@ -83,6 +84,22 @@ Setup:
 3. In Netlify: **Site settings → Environment variables** → set `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` so the build can fetch live content. If the dataset is private, also set `SANITY_API_READ_TOKEN` to a read-only Viewer token; never set `SANITY_API_WRITE_TOKEN` in Netlify.
 4. Optional (live fetch in CI): in GitHub, **Settings → Secrets and variables → Actions → Variables** → add `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`. If unset or empty, CI builds keep the committed snapshot. For a private dataset, keep these unset (the workflow does not pass a read token); never add write tokens or secrets to CI.
 
+## Contact form
+
+The Contact page shows one message input and an adjacent Send button; it does not display an email address. `src/components/ContactForm.tsx` posts JSON `{ message, website }` to `/api/contact`. `netlify/functions/contact.ts` validates the message, silently accepts hidden honeypot submissions, and sends the message to your inbox through the [Resend](https://resend.com) Email API.
+
+Setup:
+
+1. Create a [Resend](https://resend.com) account and verify the domain you want to send from. While testing, you can use Resend's onboarding sender with your Resend account email.
+2. Create a Resend API key.
+3. In Netlify, open **Site configuration → Environment variables** and set:
+   - `RESEND_API_KEY` — Resend API key.
+   - `CONTACT_TO_EMAIL` — inbox that receives messages; server-side only, never sent to the browser.
+   - `CONTACT_FROM_EMAIL` — optional verified sender, for example `Portfolio Contact <contact@yourdomain.com>`; defaults to `Portfolio Contact <onboarding@resend.dev>`.
+4. Redeploy. The CI deploy uploads `netlify/functions` as an artifact and runs `netlify deploy --prod --dir=build --functions=netlify/functions`; `[functions]` in `netlify.toml` also points Netlify at the same directory.
+
+Locally, `npm start` and `npm run preview` mount the same handler at `/api/contact` through Vite middleware and read the three variables from `.env`. Without them, the form shows its retry error. Sending a message requires valid Resend credentials; a successful send clears the input and briefly changes the button label to `Sent`.
+
 ## Images and content model
 
 - Existing images remain plain URL strings (`contentImage` with `url`/`alt`), so current paths keep working unchanged.
@@ -105,7 +122,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `master` and e
 
 1. `npm ci` (Node from `.nvmrc`, npm cache enabled)
 2. Lint, format check, typecheck, tests, production build (with optional `SANITY_STUDIO_PROJECT_ID` / `SANITY_STUDIO_DATASET` repository variables; unset means the committed snapshot)
-3. On pushes to `master` only: deploys the exact `build/` artifact that passed CI to Netlify production via `netlify-cli` — no rebuild on Netlify, and broken code never deploys
+3. On pushes to `master` only: deploys the exact `build/` and `netlify/functions` artifacts that passed CI to Netlify production via `netlify-cli` — no rebuild on Netlify, and broken code never deploys
 
 One-time setup for the deploy step:
 

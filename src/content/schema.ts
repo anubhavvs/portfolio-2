@@ -41,7 +41,6 @@ export type Profile = {
 export type Contact = {
   image: ContentImage;
   body: string;
-  email: string;
 };
 
 export type Project = {
@@ -243,12 +242,10 @@ export function createSiteContentSchema(
     .looseObject({
       image,
       body: requiredString,
-      email: z.email(),
     })
     .transform(raw => ({
       image: raw.image,
       body: raw.body,
-      email: raw.email,
     }));
 
   const projects = z

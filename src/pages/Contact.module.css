@@ -44,6 +44,7 @@ img {
   display: flex;
   flex: 1;
   flex-direction: column;
+  width: 100%;
   max-width: 450px;
   margin-top: 3rem;
 }
@@ -63,37 +64,6 @@ img {
   margin: 0.5em 0;
   line-height: 30px;
   margin: 2rem 0;
-}
-
-.contact_options {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin: 2rem 0;
-}
-
-.contact_option {
-  margin-bottom: 2rem;
-}
-
-.contact_option:first-child {
-  margin-right: 2rem;
-}
-
-.contact_option > a {
-  font-family: 'Inter';
-  font-size: 1.875rem;
-  color: var(--contact_option);
-  line-height: 24px;
-  text-decoration: underline;
-}
-
-.contact_option > p {
-  color: #f2994a;
-  font-weight: bold;
-  font-size: 1.75rem;
-  margin-bottom: 1rem;
 }
 
 @media screen and (min-width: 801px) {

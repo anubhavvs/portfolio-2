@@ -63,6 +63,12 @@ export default defineConfig([
     },
   },
   {
+    files: ['netlify/**/*.{ts,tsx}'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
+  {
     files: ['public/main.js', 'public/experience.js'],
     languageOptions: {
       globals: globals.node,

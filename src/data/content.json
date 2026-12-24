@@ -45,7 +45,6 @@
     "skills": [
       "react",
       "node",
-      "express",
       "redux",
       "react native",
       "typescript",
@@ -60,8 +59,7 @@
       "src": "/picture/me.jpg",
       "alt": "anubhav saha"
     },
-    "body": "I'm currently available for internships or part-time work, but will treat messages based on how interesting they sound. Send me a mail and I'll respond in 24 hours!",
-    "email": "anubhavvsaha2001@gmail.com"
+    "body": "I'm currently available for internships or part-time work, but will treat messages based on how interesting they sound. Send me a mail and I'll respond in 24 hours!"
   },
   "projects": [
     {
@@ -128,7 +126,7 @@
         "alt": "PV Output Estimator"
       },
       "description": "A system to evalute daily PV output for a location.",
-      "link": "https://github.com/anubhavvs/dbw-server"
+      "link": "https://github.com/anubhavvs/dbw-client"
     }
   ],
   "experience": [
@@ -182,18 +180,18 @@
       "tags": ["life"],
       "body": [
         {
-          "_type": "block",
           "_key": "block-1",
-          "style": "normal",
-          "markDefs": [],
+          "_type": "block",
           "children": [
             {
+              "_key": "span-2",
               "_type": "span",
-              "_key": "span-1",
-              "text": "I updated my portfolio and added blog section. This is my first blog. I'm pretty excited.",
-              "marks": []
+              "marks": [],
+              "text": "I updated my portfolio and added blog section. This is my first blog. I'm pretty excited."
             }
-          ]
+          ],
+          "markDefs": [],
+          "style": "normal"
         }
       ]
     }

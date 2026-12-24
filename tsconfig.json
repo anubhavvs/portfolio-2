@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "scripts", "sanity.config.ts", "sanity.cli.ts"]
+  "include": ["src", "scripts", "netlify", "sanity.config.ts", "sanity.cli.ts"]
 }

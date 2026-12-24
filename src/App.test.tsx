@@ -55,11 +55,19 @@ test('renders the post route for an existing slug', () => {
   expect(screen.getByText(/I updated my portfolio/i)).toBeInTheDocument();
 });
 
-test('renders the contact route', () => {
-  renderAt('/contact');
+test('renders the contact route with the contact form and no email link', () => {
+  const { container } = renderAt('/contact');
   expect(
     screen.getByRole('heading', { level: 2, name: 'Have a question?' })
   ).toBeInTheDocument();
+  expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+  expect(container.textContent).not.toContain('@');
+  const visibleInputs = [...container.querySelectorAll('input')].filter(
+    element => element.type !== 'hidden'
+  );
+  expect(visibleInputs).toHaveLength(1);
+  expect(screen.getByLabelText('Message')).toHaveAttribute('type', 'text');
+  expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
 });
 
 test('renders Not Found for an unknown route', () => {

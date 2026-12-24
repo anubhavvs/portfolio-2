@@ -1,0 +1,138 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  max-width: 450px;
+}
+
+.label {
+  color: #b45309;
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+:global(:root[data-theme='night']) .label {
+  color: #f2994a;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 4.8rem;
+  padding: 0 1.25rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--main);
+  border: 1px solid color-mix(in srgb, var(--text) 50%, var(--main));
+  border-radius: 6px;
+}
+
+.input::placeholder {
+  color: var(--content);
+  opacity: 0.8;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.65;
+}
+
+.button {
+  flex: 0 0 10rem;
+  width: 10rem;
+  height: 4.8rem;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: bold;
+  line-height: 1;
+  color: #1a181b;
+  background-color: var(--first);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--first) 88%, var(--text));
+}
+
+.button:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--first) 78%, var(--text));
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.error {
+  margin-top: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #b3261e;
+}
+
+:global(:root[data-theme='night']) .error {
+  color: #ffb4ab;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 420px) {
+  .row {
+    gap: 0.75rem;
+  }
+
+  .input {
+    padding: 0 1rem;
+  }
+
+  .button {
+    flex-basis: 8.5rem;
+    width: 8.5rem;
+    padding: 0 0.75rem;
+    font-size: 1.4rem;
+  }
+}

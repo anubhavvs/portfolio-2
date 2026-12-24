@@ -114,7 +114,7 @@ describe('fetch-content CLI (--fixture)', () => {
       expect(runResult.status).toBe(0);
       const written = JSON.parse(readFileSync(out, 'utf8'));
       expect(written.projects).toHaveLength(6);
-      expect(written.contact.email).toBe('anubhavvsaha2001@gmail.com');
+      expect(written.contact).not.toHaveProperty('email');
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

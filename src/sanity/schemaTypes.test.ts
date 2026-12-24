@@ -18,7 +18,7 @@ describe('schemaTypes contract', () => {
     const documents: Array<[string, string[]]> = [
       ['siteSettings', ['siteName', 'metaDescription', 'navigation']],
       ['profile', ['image', 'skills', 'specialization', 'title', 'bio']],
-      ['contactPage', ['image', 'body', 'email']],
+      ['contactPage', ['image', 'body']],
       ['project', ['order', 'name', 'image', 'description', 'link']],
       ['experience', ['order', 'role', 'company', 'end']],
       ['post', ['title', 'slug', 'date', 'body']],
@@ -33,6 +33,10 @@ describe('schemaTypes contract', () => {
         ).toContain(field);
       }
     }
+  });
+
+  it('does not expose an email field on the contact page schema', () => {
+    expect(fieldNames('contactPage')).not.toContain('email');
   });
 
   it('registers siteSettings, profile, and contactPage as document types', () => {
