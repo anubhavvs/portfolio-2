@@ -79,7 +79,7 @@ export default async function handler(request: Request): Promise<Response> {
       body: JSON.stringify({
         from,
         to,
-        subject: 'New message from your portfolio',
+        subject: 'New Message (anubhavvs.dev)',
         text: trimmedMessage,
       }),
     });
