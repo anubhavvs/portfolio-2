@@ -38,8 +38,8 @@ const Contact = ({ style, mouseEnter, mouseLeave }: PageProps) => {
           </header>
           <p className={styles.contact_bait}>{contact.body}</p>
 
-          <ContactForm />
           <Social mouseEnter={mouseEnter} mouseLeave={mouseLeave} />
+          <ContactForm />
         </div>
       </section>
     </animated.section>

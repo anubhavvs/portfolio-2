@@ -66,7 +66,13 @@ test('renders the contact route with the contact form and no email link', () => 
     element => element.type !== 'hidden'
   );
   expect(visibleInputs).toHaveLength(1);
-  expect(screen.getByLabelText('Message')).toHaveAttribute('type', 'text');
+  const message = screen.getByLabelText('Message');
+  expect(message).toHaveAttribute('type', 'text');
+  const githubLink = screen.getByLabelText('GitHub profile link');
+  expect(
+    githubLink.compareDocumentPosition(message) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+  ).not.toBe(0);
   expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
 });
 
